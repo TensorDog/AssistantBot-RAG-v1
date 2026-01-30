@@ -29,26 +29,32 @@ SAMPLE_PDF_DIR = Path("data/pdfs")
 
 st.set_page_config(page_title=APP_NAME, layout="wide", initial_sidebar_state="expanded")
 
-USER_CSS = """
+APP_CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap');
 
 :root {
   --bg: #0b0f14;
-  --panel: #111722;
-  --panel-2: #0f141b;
+  --bg-2: #0a121a;
+  --panel: #0f1722;
+  --panel-2: #111b28;
+  --panel-3: #131f2d;
   --border: #1e2a36;
+  --border-strong: #2a3b4f;
   --text: #e6edf3;
-  --muted: #97a4b2;
+  --muted: #9aa8b6;
   --accent: #6ddcff;
+  --accent-2: #8ae3b4;
+  --shadow: 0 18px 36px rgba(0,0,0,0.35);
 }
 
 html, body, [class*="stApp"] {
   font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   color: var(--text);
   background:
-    radial-gradient(1200px 600px at 15% -10%, rgba(43, 66, 94, 0.35) 0%, rgba(11, 15, 20, 0) 60%),
-    radial-gradient(900px 500px at 90% 10%, rgba(44, 36, 68, 0.35) 0%, rgba(11, 15, 20, 0) 55%),
+    radial-gradient(1200px 600px at 10% -15%, rgba(46, 72, 102, 0.38) 0%, rgba(11, 15, 20, 0) 60%),
+    radial-gradient(900px 520px at 90% 5%, rgba(38, 32, 62, 0.35) 0%, rgba(11, 15, 20, 0) 55%),
+    radial-gradient(760px 420px at 70% 80%, rgba(20, 44, 58, 0.35) 0%, rgba(11, 15, 20, 0) 62%),
     var(--bg);
 }
 
@@ -56,7 +62,7 @@ html, body, [class*="stApp"] {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: linear-gradient(transparent 0%, rgba(255,255,255,0.02) 100%);
+  background-image: linear-gradient(transparent 0%, rgba(255,255,255,0.025) 100%);
   pointer-events: none;
   mix-blend-mode: screen;
   opacity: 0.8;
@@ -65,9 +71,25 @@ html, body, [class*="stApp"] {
 #MainMenu, footer { visibility: hidden; }
 
 .block-container {
-  max-width: 960px;
-  padding-top: 2.5rem;
+  max-width: 980px;
+  padding-top: 2.75rem;
   padding-bottom: 7rem;
+  margin-left: 2.6rem;
+  margin-right: auto;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: "IBM Plex Serif", serif;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
+.stCaption, [data-testid="stCaptionContainer"], small {
+  color: var(--muted);
 }
 
 .chat-hero {
@@ -88,18 +110,70 @@ html, body, [class*="stApp"] {
   font-size: 0.95rem;
 }
 
+[data-testid="stTextInput"] > div,
 [data-testid="stSelectbox"] > div,
-[data-testid="stTextInput"] > div {
+[data-testid="stNumberInput"] > div,
+[data-testid="stTextArea"] > div {
   background: var(--panel-2);
   border: 1px solid var(--border);
   border-radius: 14px;
-  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+  box-shadow: var(--shadow);
 }
 
 [data-testid="stSelectbox"] label,
-[data-testid="stTextInput"] label {
+[data-testid="stTextInput"] label,
+[data-testid="stNumberInput"] label,
+[data-testid="stTextArea"] label {
   color: var(--muted);
   letter-spacing: 0.02em;
+}
+
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stTextArea"] textarea,
+[data-testid="stSelectbox"] div[role="combobox"] {
+  color: var(--text);
+}
+
+[data-testid="stNumberInput"] button,
+[data-testid="stFileUploader"] button {
+  background: rgba(14, 22, 32, 0.9);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+[data-testid="stSelectbox"] div[role="combobox"] {
+  background: transparent;
+}
+
+[data-testid="stFileUploader"] section {
+  background: var(--panel-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  padding: 0.6rem 0.8rem;
+  box-shadow: var(--shadow);
+}
+
+[data-testid="stFileUploader"] small {
+  color: var(--muted);
+}
+
+div.stButton > button {
+  background: linear-gradient(135deg, rgba(65, 130, 180, 0.35), rgba(17, 27, 38, 0.95));
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 0.45rem 0.95rem;
+  box-shadow: var(--shadow);
+  transition: transform 160ms ease, border 160ms ease, box-shadow 160ms ease;
+}
+
+div.stButton > button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(109, 220, 255, 0.5);
+  box-shadow: 0 20px 34px rgba(0,0,0,0.45);
 }
 
 [data-testid="stChatMessage"] {
@@ -118,12 +192,12 @@ html, body, [class*="stApp"] {
   margin-right: 0 !important;
   line-height: 1.6;
   border: 1px solid var(--border);
-  box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+  box-shadow: var(--shadow);
   background: var(--panel);
 }
 
 [data-testid="stChatMessage"].stChatMessage--user > div {
-  background: linear-gradient(140deg, rgba(32, 58, 80, 0.85), rgba(26, 38, 52, 0.95));
+  background: linear-gradient(140deg, rgba(39, 72, 98, 0.88), rgba(21, 32, 44, 0.95));
   border-color: #2b3b4f;
 }
 
@@ -135,7 +209,7 @@ html, body, [class*="stApp"] {
   background: rgba(15, 20, 27, 0.95);
   border: 1px solid var(--border);
   border-radius: 18px;
-  box-shadow: 0 16px 30px rgba(0,0,0,0.35);
+  box-shadow: var(--shadow);
 }
 
 [data-testid="stChatInput"] textarea {
@@ -154,8 +228,10 @@ html, body, [class*="stApp"] {
 }
 
 .stAlert {
-  background: rgba(15, 20, 27, 0.9);
-  border: 1px solid var(--border);
+  background: rgba(15, 20, 27, 0.92);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
 }
 </style>
 """
@@ -165,10 +241,10 @@ NAV_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
 
 :root {
-  --nav-bg: #111722;
-  --nav-border: #1e2a36;
-  --nav-text: #b9c4d0;
-  --nav-active-text: #e6edf3;
+  --nav-bg: var(--panel-2);
+  --nav-border: var(--border);
+  --nav-text: var(--muted);
+  --nav-active-text: var(--text);
   --nav-active-bg: linear-gradient(135deg, rgba(36, 62, 82, 0.9), rgba(18, 28, 38, 0.95));
   --nav-shadow: 0 12px 24px rgba(0,0,0,0.28);
   --nav-focus: rgba(109, 220, 255, 0.6);
@@ -252,6 +328,7 @@ if "chat_ui" not in st.session_state:
 if "page" not in st.session_state:
     st.session_state.page = "User"
 
+st.markdown(APP_CSS, unsafe_allow_html=True)
 st.markdown(NAV_CSS, unsafe_allow_html=True)
 st.sidebar.markdown(f"<div class='sidebar-brand'>{APP_NAME}</div>", unsafe_allow_html=True)
 st.sidebar.markdown("<div class='sidebar-subtitle'>Console navigation</div>", unsafe_allow_html=True)
@@ -362,7 +439,6 @@ if page == "Management":
             st.success(f"Indexed {len(uploaded_files)} PDF(s) → {chunk_count} chunks into local Chroma at {PERSIST_DIR}.")
 
 else:
-    st.markdown(USER_CSS, unsafe_allow_html=True)
     st.markdown(
         """
         <div class="chat-hero">
