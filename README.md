@@ -1,6 +1,6 @@
-# AssistantBotRAG
+# AssistantBot-RAG-v1
 
-AssistantBotRAG is a Retrieval-Augmented Generation (RAG) chatbot demo built with Streamlit. It answers questions using uploaded PDF documents by extracting text, chunking, generating embeddings with OpenAI's `text-embedding-3-large`, storing vectors in Chroma, and retrieving relevant context for grounded answers (with citations).
+AssistantBot-RAG-v1 is a Retrieval-Augmented Generation (RAG) chatbot demo built with Streamlit. It answers questions using uploaded PDF documents by extracting text, chunking, generating embeddings with OpenAI's `text-embedding-3-large`, storing vectors in Chroma, and retrieving relevant context for grounded answers (with citations).
 
 ## Quickstart
 
@@ -33,7 +33,7 @@ The paper discusses the development of extremely low-bit large language models, 
 
 Example Question and Response:
 
-Below are screenshots of a question asked about the "OneBit" paper and the AssistantBotRAG demo's responses:
+Below are screenshots of a question asked about the "OneBit" paper and the AssistantBot-RAG-v1 demo's responses:
 
 ### Uploading the "OneBit" Research Paper
 ![Example Question and RAG Assistant's Response](Images/Assist.png)

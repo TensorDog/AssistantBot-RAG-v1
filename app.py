@@ -23,7 +23,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-APP_NAME = "AssistantBotRAG"
+APP_NAME = "AssistantBot-RAG-v1"
 PERSIST_DIR = Path(".chroma")
 SAMPLE_PDF_DIR = Path("data/pdfs")
 
@@ -442,7 +442,7 @@ else:
     st.markdown(
         """
         <div class="chat-hero">
-          <div class="chat-hero__title">AssistantBotRAG</div>
+          <div class="chat-hero__title">AssistantBot-RAG-v1</div>
           <div class="chat-hero__subtitle">Conversational RAG workspace for your indexed PDFs.</div>
         </div>
         """,

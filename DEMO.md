@@ -1,4 +1,4 @@
-# AssistantBotRAG Demo (Upwork)
+# AssistantBot-RAG-v1 Demo (Upwork)
 
 This demo proves the workflow:
 
