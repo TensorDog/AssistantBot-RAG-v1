@@ -1,6 +1,16 @@
-# RAG-Assistant
+# AssistantBotRAG
 
-RAG Assistant is a Retrieval-Augmented Generation (RAG) chatbot application built with Streamlit, designed to answer user questions with the help of uploaded documents (PDF files) and contextual retrieval from OpenAI's language models. This project utilizes embeddings and a vector database to enhance retrieval and provide concise, context-aware answers.
+AssistantBotRAG is a Retrieval-Augmented Generation (RAG) chatbot demo built with Streamlit. It answers questions using uploaded PDF documents by extracting text, chunking, generating embeddings with OpenAI's `text-embedding-3-large`, storing vectors in Chroma, and retrieving relevant context for grounded answers (with citations).
+
+## Quickstart
+
+```bash
+python3 -m pip install -r requirements.txt
+export OPENAI_API_KEY="YOUR_KEY_HERE"
+streamlit run app.py
+```
+
+See `DEMO.md` for a client-facing walkthrough and optional sample PDF downloads.
 
 
 ### Features
@@ -23,7 +33,7 @@ The paper discusses the development of extremely low-bit large language models, 
 
 Example Question and Response:
 
-Below are screenshots of question asked about the "OneBit" paper and the RAG Assistant's responses:
+Below are screenshots of a question asked about the "OneBit" paper and the AssistantBotRAG demo's responses:
 
 ### Uploading the "OneBit" Research Paper
 ![Example Question and RAG Assistant's Response](Images/Assist.png)
@@ -49,7 +59,7 @@ Below are screenshots of question asked about the "OneBit" paper and the RAG Ass
 
 1. Clone the repository and navigate to the project directory.
 ```{bash}
-git clone <[repo-url](https://github.com/malharnd/RAG-Assistant.git)>
+git clone <your-repo-url>
 ```
 
 2. Install Dependencies
@@ -59,7 +69,7 @@ pip install -r requirements.txt
 ```
 
 3. Environment Setup
-Create a .env file in the project root and define the required environment variables:
+Create a `.env` file in the project root and define the required environment variables:
 ```{bash}
 OPENAI_API_KEY=<your-openai-api-key>
 ```
@@ -77,7 +87,7 @@ streamlit run app.py
 
 1. Enter **Your OpenAI API Key**: Input your OpenAI API key in the application interface.
 2. Select the **LLM Model**: Choose from the available models (`gpt-4o`, `gpt-4o-mini`, `o1`, `o1-mini`).
-3. Upload PDFs: Upload one or multiple PDF files for context retrieval.
+3. Index PDFs: Either click **Index bundled sample PDFs** (from `data/pdfs/`) or upload one or multiple PDF files.
 4. Ask Questions: Type your question in the chat input box. The system will respond with concise answers based on the uploaded documents and chat context.
 5. View Chat History: The application maintains a persistent chat history for each session.
 
@@ -90,5 +100,3 @@ streamlit run app.py
 
 ### Future Enhancements
 I plan on also Integrate open-source models like `Google Gemma` and `Meta LLaMA` models to provide broader accessibility and reduce dependency on proprietary APIs.
-
-
